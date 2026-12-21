@@ -1,0 +1,87 @@
+footer .privacy-links {
+    position: relative;
+    clear: both;
+    text-align: center;
+    padding: 12px;
+    background: #04466c;
+}
+footer .privacy-links a, #cookie-preferences a {
+    color: white !important;
+    text-decoration: underline !important;
+}
+footer .privacy-links a { margin: 0 10px; }
+#cookie-preferences[hidden] { display: none; }
+#cookie-preferences {
+    position: sticky;
+    bottom: 0;
+    z-index: 10000;
+    display: grid;
+    grid-template-columns: minmax(0, 760px) auto;
+    justify-content: center;
+    align-items: center;
+    gap: 16px clamp(28px, 5vw, 72px);
+    padding: 20px clamp(20px, 4vw, 60px);
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    max-height: 45vh;
+    overflow: auto;
+    background: #04466c;
+    color: white;
+    box-shadow: 0 -3px 14px #0002;
+}
+#cookie-preferences h2 {
+    color: inherit;
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+#cookie-preferences p {
+    margin: 0;
+    font-size: clamp(14px, 1.35vw, 15px);
+    line-height: 1.5;
+    text-wrap: balance;
+    color: #e3f0f7;
+}
+#cookie-preferences .cookie-info {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    color: #c7dfed;
+}
+#cookie-preferences a {
+    font-weight: 600;
+    white-space: nowrap;
+    text-underline-offset: 3px;
+}
+#cookie-preferences .cookie-actions { display: flex; gap: 12px; }
+#cookie-preferences button {
+    font: inherit;
+    font-weight: 600;
+    width: 112px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: white;
+    color: #04466c;
+    cursor: pointer;
+}
+#cookie-preferences button:hover { background: #8bbdd9; }
+#cookie-preferences :focus, footer .privacy-links a:focus {
+    outline: 3px solid #dbb658;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    #cookie-preferences {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 16px;
+        gap: 14px;
+    }
+    #cookie-preferences p {
+        font-size: 14px;
+        text-wrap: balance;
+    }
+    #cookie-preferences button {
+        flex: 1;
+        width: auto;
+    }
+}
