@@ -12,7 +12,10 @@ footer .privacy-links a, #cookie-preferences a {
 footer .privacy-links a { margin: 0 10px; }
 #cookie-preferences[hidden] { display: none; }
 #cookie-preferences {
-    position: sticky;
+    position: fixed;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
     bottom: 0;
     z-index: 10000;
     display: grid;
