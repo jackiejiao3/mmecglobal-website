@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="en">
   <head>
+<!-- Google tag (gtag.js) with Consent Mode -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  var cookieChoice = null;
+  try {
+    cookieChoice = localStorage.getItem('cookie-consent');
+  } catch (error) { }
+  if (cookieChoice === 'accepted' || cookieChoice === 'rejected') {
+    gtag('consent', 'update', {
+      analytics_storage: cookieChoice === 'accepted' ? 'granted' : 'denied'
+    });
+  }
+</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EP6H5TL5E5"></script>
+    <script>
+      gtag('js', new Date());
+      gtag('config', 'G-EP6H5TL5E5');
+    </script>
+    <link rel="stylesheet" href="css/cookie-consent.css">
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="keywords" content="fabrication, modular, construction, modular plants, modules, process modules, steel, structures, structural, piping, dia-inch, hrsg, fabricator, boiler, high rise, structural, sofi stadium, eifflel tower, Chinese fabricator, china, shanghai, jiangsu, mining, power, process, buildings, combined cycle, power plant, cogeneration, boiler steel, cfpp, ccpp, thermal power, conveyors, heat recovery, weld, welding">
@@ -382,7 +409,11 @@
 					</div>
 				</div>
 			</div><!-- #copyrights end -->
-		</footer><!-- #footer end -->
+		<div class="privacy-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="#cookie-preferences" id="cookie-settings">Cookie Settings</a>
+        </div>
+        </footer><!-- #footer end -->
 
 	</div><!-- #wrapper end -->
 
@@ -399,5 +430,16 @@ document.querySelectorAll('[data-current-year]').forEach(function (element) {
     element.textContent = Math.max(2023, new Date().getFullYear());
 });
 </script>
+<section id="cookie-preferences" aria-labelledby="cookie-title" hidden>
+    <div>
+        <h2 id="cookie-title" tabindex="-1">Cookie Preferences</h2>
+        <p>With your consent, we use analytics cookies to measure traffic and improve website performance. <span class="cookie-info">Learn more in our <a href="privacy.html">Privacy Policy</a>.</span></p>
+    </div>
+    <div class="cookie-actions">
+        <button type="button" value="accepted">Accept</button>
+        <button type="button" value="rejected">Reject</button>
+    </div>
+</section>
+<script src="js/cookie-consent.js"></script>
 </body>
 </html>
